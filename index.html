@@ -1,0 +1,959 @@
+```html
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>팜스비앤비 (PAMS BEAUTY & BUSINESS) | 기업 소개 & AI 스마트 시스템 비전</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pretendard & Playfair Display -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        pams: {
+                            navy: '#0B132B',
+                            deep: '#1C2541',
+                            slate: '#3A506B',
+                            gold: '#C5A059',
+                            goldLight: '#E5C98B',
+                            cream: '#FAF9F6',
+                            sand: '#F3EFEA'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: #FAF9F6;
+            color: #1E293B;
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #C5A059 0%, #DFBE7B 50%, #B0893E 100%);
+        }
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #B0893E 0%, #D4AF37 50%, #9A742E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .navy-hero-bg {
+            background: radial-gradient(circle at 85% 20%, rgba(197, 160, 89, 0.16) 0%, transparent 45%),
+                        radial-gradient(circle at 15% 80%, rgba(58, 80, 107, 0.35) 0%, transparent 50%),
+                        linear-gradient(135deg, #0B132B 0%, #152242 100%);
+        }
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #C5A059;
+            cursor: pointer;
+            margin-top: -6px;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 2px 8px rgba(11, 19, 43, 0.3);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #E2E8F0;
+            border-radius: 4px;
+        }
+        /* Editable highlight indicator when edit mode is active */
+        .edit-mode [contenteditable="true"] {
+            outline: 2px dashed #C5A059;
+            outline-offset: 4px;
+            border-radius: 6px;
+            background-color: rgba(197, 160, 89, 0.08);
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pams-gold selection:text-white">
+
+    <!-- 상단 고정 네비게이션 -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between gap-4">
+            <!-- 팜스비앤비 브랜드 로고 -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-pams-navy flex items-center justify-center border border-pams-gold/40 shadow-md group-hover:border-pams-gold transition">
+                    <span class="font-serif font-bold text-xl text-pams-gold tracking-tight">P.</span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold text-lg tracking-tight text-pams-navy">팜스비앤비</span>
+                        <span class="hidden sm:inline-block text-[11px] font-serif tracking-widest text-pams-gold font-semibold uppercase">PAMS BEAUTY & BUSINESS</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500">인천광역시 부평구 · 뷰티 & 비즈니스 전문 기업</p>
+                </div>
+            </a>
+
+            <!-- 데스크톱 메뉴 -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+                <a href="#about" class="hover:text-pams-navy transition">기업 소개</a>
+                <a href="#business" class="hover:text-pams-navy transition">핵심 사업영역</a>
+                <a href="#ai-system" class="hover:text-pams-navy transition">AI 시스템 설계</a>
+                <a href="#curriculum" class="hover:text-pams-navy transition">기업 교육 로드맵</a>
+                <a href="#partner" class="hover:text-pams-navy transition">제안사·상담문의</a>
+            </nav>
+
+            <!-- 우측 빠른 편집 토글 & 문의 버튼 -->
+            <div class="flex items-center gap-2.5">
+                <button type="button" id="toggle-edit-btn" onclick="toggleEditMode()" class="px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5" title="회사 소개 문구를 페이지에서 직접 수정할 수 있습니다">
+                    <i class="fa-solid fa-pen-to-square text-pams-gold"></i>
+                    <span id="edit-btn-text">소개문구 직접편집</span>
+                </button>
+                <a href="#partner" class="px-4 py-2 rounded-lg bg-pams-navy hover:bg-pams-deep text-white text-xs sm:text-sm font-semibold transition shadow-sm flex items-center gap-1.5">
+                    <span>파트너십·교육 협의</span>
+                    <i class="fa-solid fa-arrow-right text-xs text-pams-gold"></i>
+                </a>
+            </div>
+        </div>
+        <!-- 편집 모드 안내 배너 -->
+        <div id="edit-banner" class="hidden bg-pams-navy text-white text-xs py-2 px-4 text-center border-t border-pams-gold/30">
+            <i class="fa-solid fa-circle-info text-pams-gold mr-1.5"></i>
+            <strong>직접 편집 모드 활성화됨:</strong> 점선으로 표시된 기업 소개 및 사업 영역 텍스트를 클릭하여 팜스비앤비의 실제 내용으로 자유롭게 수정하실 수 있습니다.
+        </div>
+    </header>
+
+    <!-- 1. 히어로 섹션: 팜스비앤비 기업 비전 & AI 스마트 비즈니스 -->
+    <section class="navy-hero-bg text-white relative overflow-hidden">
+        <!-- 장식용 기하학 SVG 패턴 -->
+        <svg class="absolute right-0 top-0 h-full w-1/2 opacity-10 pointer-events-none" viewBox="0 0 400 400" fill="none">
+            <circle cx="300" cy="100" r="180" stroke="#C5A059" stroke-width="1.5" />
+            <circle cx="300" cy="100" r="120" stroke="#C5A059" stroke-width="1" stroke-dasharray="6 6" />
+            <path d="M50 350 L350 50" stroke="#C5A059" stroke-width="0.8" />
+        </svg>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-pams-gold/40 text-pams-goldLight text-xs font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-pams-gold"></span>
+                        <span>PAMS BEAUTY & BUSINESS · INCHEON BUPYEONG</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold leading-[1.18] tracking-tight">
+                        뷰티의 감각적 전문성에<br>
+                        <span class="text-pams-goldLight">AI 스마트 시스템</span>을 더하다
+                    </h1>
+
+                    <p contenteditable="false" class="editable-text text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                        <strong class="text-white">팜스비앤비(PAMS BEAUTY & BUSINESS)</strong>는 인천 부평구를 거점으로 뷰티 브랜드 가치 창출과 체계적인 B2B 비즈니스를 선도하는 기업입니다. 생성형 AI 기반의 전사적 업무 자동화 시스템을 도입하여 한 차원 높은 비즈니스 경쟁력을 완성합니다.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <a href="#about" class="px-6 py-3.5 rounded-xl gold-gradient text-pams-navy font-bold text-sm shadow-lg shadow-amber-900/20 hover:opacity-95 transition flex items-center gap-2">
+                            <span>팜스비앤비 기업 소개 보기</span>
+                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </a>
+                        <a href="#ai-system" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-microchip text-pams-goldLight"></i>
+                            <span>AI 회사 시스템 설계안</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 우측 기업 핵심 아이덴티티 카드 -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/5 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                            <div>
+                                <span class="text-xs font-serif tracking-widest text-pams-gold uppercase">Corporate Profile</span>
+                                <h2 class="text-xl font-bold text-white mt-0.5">팜스비앤비 기업 개요</h2>
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl bg-pams-gold/20 border border-pams-gold/40 flex items-center justify-center text-pams-goldLight">
+                                <i class="fa-solid fa-crown text-lg"></i>
+                            </div>
+                        </div>
+
+                        <dl class="space-y-3.5 text-sm">
+                            <div class="flex justify-between items-center py-1.5 border-b border-white/5">
+                                <dt class="text-slate-400">기업명</dt>
+                                <dd contenteditable="false" class="editable-text font-semibold text-white">팜스비앤비 (PAMS BEAUTY & BUSINESS)</dd>
+                            </div>
+                            <div class="flex justify-between items-center py-1.5 border-b border-white/5">
+                                <dt class="text-slate-400">사업 거점</dt>
+                                <dd contenteditable="false" class="editable-text font-semibold text-white">인천광역시 부평구</dd>
+                            </div>
+                            <div class="flex justify-between items-center py-1.5 border-b border-white/5">
+                                <dt class="text-slate-400">핵심 분야</dt>
+                                <dd contenteditable="false" class="editable-text font-semibold text-pams-goldLight">뷰티 비즈니스 · 브랜드 유통 · B2B 솔루션</dd>
+                            </div>
+                            <div class="flex justify-between items-center py-1.5">
+                                <dt class="text-slate-400">혁신 과제</dt>
+                                <dd class="font-semibold text-emerald-400">전사 AI 업무 자동화 & 시스템 고도화</dd>
+                            </div>
+                        </dl>
+
+                        <div class="bg-pams-navy/80 rounded-2xl p-4 border border-pams-gold/25 flex items-center gap-3.5">
+                            <i class="fa-solid fa-sparkles text-pams-gold text-xl"></i>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                <strong class="text-white">AI Transformation Partner:</strong> 좋은기분(Feelsogood^^)과 함께 전 임직원이 활용하는 사내 AI 시스템을 설계합니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. About PAMS B&B: 팜스비앤비 기업 소개 & 핵심 가치 -->
+    <section id="about" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-xs font-serif font-bold tracking-widest text-pams-gold uppercase">About PAMS Beauty & Business</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-pams-navy mt-2">
+                아름다움의 가치와 비즈니스의 정교함을 잇다
+            </h2>
+            <p contenteditable="false" class="editable-text text-slate-600 mt-4 leading-relaxed text-sm sm:text-base">
+                팜스비앤비는 빠르게 변화하는 뷰티·헬스케어 시장 속에서 고객과 파트너사 모두에게 신뢰받는 솔루션을 제공합니다. 감각적인 브랜드 기획력과 데이터 기반의 스마트 업무 시스템을 결합하여 지속 가능한 성장을 만들어갑니다.
+            </p>
+        </div>
+
+        <!-- 3대 핵심 가치 (Core Values) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            <div class="bg-white rounded-3xl p-8 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-pams-gold/60 transition">
+                <div class="w-12 h-12 rounded-2xl bg-pams-navy text-pams-gold flex items-center justify-center text-xl mb-5">
+                    <i class="fa-solid fa-gem"></i>
+                </div>
+                <div class="text-xs font-serif font-bold text-pams-gold uppercase tracking-wider mb-1">01. Beauty Expertise</div>
+                <h3 contenteditable="false" class="editable-text text-xl font-bold text-pams-navy mb-3">전문성 기반의 뷰티 큐레이션</h3>
+                <p contenteditable="false" class="editable-text text-sm text-slate-600 leading-relaxed">
+                    트렌드를 선도하는 뷰티 제품 기획과 엄선된 브랜드 소싱을 통해 시장과 소비자가 원하는 최적의 뷰티 경험을 제안합니다.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-8 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-pams-gold/60 transition">
+                <div class="w-12 h-12 rounded-2xl bg-pams-navy text-pams-gold flex items-center justify-center text-xl mb-5">
+                    <i class="fa-solid fa-handshake-simple"></i>
+                </div>
+                <div class="text-xs font-serif font-bold text-pams-gold uppercase tracking-wider mb-1">02. B2B Partnership</div>
+                <h3 contenteditable="false" class="editable-text text-xl font-bold text-pams-navy mb-3">신뢰 중심의 B2B 비즈니스 네트워크</h3>
+                <p contenteditable="false" class="editable-text text-sm text-slate-600 leading-relaxed">
+                    국내외 유통 채널, 뷰티 살롱, 기업 파트너와의 긴밀한 협력을 바탕으로 상호 성장하는 투명하고 견고한 비즈니스 생태계를 구축합니다.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-8 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-pams-gold/60 transition">
+                <div class="w-12 h-12 rounded-2xl bg-pams-navy text-pams-gold flex items-center justify-center text-xl mb-5">
+                    <i class="fa-solid fa-network-wired"></i>
+                </div>
+                <div class="text-xs font-serif font-bold text-pams-gold uppercase tracking-wider mb-1">03. Smart AI System</div>
+                <h3 contenteditable="false" class="editable-text text-xl font-bold text-pams-navy mb-3">AI 기반 스마트 업무 혁신</h3>
+                <p contenteditable="false" class="editable-text text-sm text-slate-600 leading-relaxed">
+                    ChatGPT, Claude, Gemini 등 최신 생성형 AI 기술을 사내 업무 프로세스 전반에 내재화하여 빠르고 정확한 의사결정 시스템을 실현합니다.
+                </p>
+            </div>
+        </div>
+
+        <!-- 핵심 사업 영역 (Business Areas - 추후 세부 사업 내용으로 간편 수정 가능) -->
+        <div id="business" class="mt-14 bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-slate-100 pb-6 mb-8 gap-4">
+                <div>
+                    <span class="text-xs font-serif font-bold text-pams-gold uppercase tracking-widest">Business Portfolio</span>
+                    <h3 class="text-2xl font-bold text-pams-navy mt-1">팜스비앤비 주요 비즈니스 영역</h3>
+                </div>
+                <span class="text-xs text-slate-500 bg-pams-sand px-3 py-1.5 rounded-full font-medium">
+                    ※ 상단 '소개문구 직접편집' 버튼으로 세부 사업내용 수정 가능
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-5 rounded-2xl bg-pams-cream border border-slate-200/70">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-pams-gold bg-pams-navy px-2.5 py-1 rounded-md">AREA 01</span>
+                        <i class="fa-solid fa-sparkles text-pams-gold"></i>
+                    </div>
+                    <h4 contenteditable="false" class="editable-text font-bold text-pams-navy text-base mb-2">뷰티 브랜드 & 상품 기획</h4>
+                    <p contenteditable="false" class="editable-text text-xs text-slate-600 leading-relaxed">
+                        스킨케어·에스테틱·코스메틱 분야의 차별화된 상품 기획 및 브랜드 아이덴티티 구축
+                    </p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-pams-cream border border-slate-200/70">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-pams-gold bg-pams-navy px-2.5 py-1 rounded-md">AREA 02</span>
+                        <i class="fa-solid fa-truck-fast text-pams-gold"></i>
+                    </div>
+                    <h4 contenteditable="false" class="editable-text font-bold text-pams-navy text-base mb-2">온·오프라인 B2B 유통</h4>
+                    <p contenteditable="false" class="editable-text text-xs text-slate-600 leading-relaxed">
+                        전문 에스테틱 숍, 뷰티 클리닉, 이커머스 및 글로벌 바이어 대상 안정적 공급망 운영
+                    </p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-pams-cream border border-slate-200/70">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-pams-gold bg-pams-navy px-2.5 py-1 rounded-md">AREA 03</span>
+                        <i class="fa-solid fa-bullhorn text-pams-gold"></i>
+                    </div>
+                    <h4 contenteditable="false" class="editable-text font-bold text-pams-navy text-base mb-2">디지털 마케팅 & 커머스</h4>
+                    <p contenteditable="false" class="editable-text text-xs text-slate-600 leading-relaxed">
+                        데이터 기반 타겟 마케팅, 고전환 상세페이지 및 브랜드 콘텐츠 커머스 전략 실행
+                    </p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-pams-cream border border-slate-200/70">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold text-pams-gold bg-pams-navy px-2.5 py-1 rounded-md">AREA 04</span>
+                        <i class="fa-solid fa-graduation-cap text-pams-gold"></i>
+                    </div>
+                    <h4 contenteditable="false" class="editable-text font-bold text-pams-navy text-base mb-2">뷰티 아카데미 & 컨설팅</h4>
+                    <p contenteditable="false" class="editable-text text-xs text-slate-600 leading-relaxed">
+                        파트너사 역량 강화를 위한 전문 뷰티 솔루션 교육 및 매장·비즈니스 운영 컨설팅
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. AI System Architecture & Automation Roadmap (요청사항 핵심 반영) -->
+    <section id="ai-system" class="py-16 sm:py-24 bg-pams-navy text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-xs font-serif font-bold tracking-widest text-pams-gold uppercase">AI System Architecture</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 leading-tight">
+                    팜스비앤비 맞춤형<br>
+                    <span class="text-pams-goldLight">AI 기반 회사 시스템 설계</span> 아키텍처
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
+                    단순히 AI 툴을 개별적으로 사용하는 수준을 넘어, <strong class="text-white">ChatGPT · Claude · Gemini</strong> 3대 생성형 AI의 강점을 유기적으로 연결하여 팜스비앤비만의 표준화된 사내 업무 자동화 시스템을 구축합니다.
+                </p>
+            </div>
+
+            <!-- 3대 AI 역할 분담 시너지 카드 -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+                <!-- ChatGPT -->
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-7 hover:border-emerald-400/50 transition">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">ChatGPT</h3>
+                                <span class="text-xs text-emerald-300 font-medium">기획 · 마케팅 카피 · 고객 응대</span>
+                            </div>
+                        </div>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-emerald-400 mt-1 text-xs"></i>
+                            <span>뷰티 트렌드 리서치 및 신제품 컨셉·타겟 페르소나 도출</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-emerald-400 mt-1 text-xs"></i>
+                            <span>상세페이지 셀링 포인트, SNS·블로그 마케팅 카피 자동 생성</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-emerald-400 mt-1 text-xs"></i>
+                            <span>사내 전용 Custom GPTs 구축으로 CS 응대 및 FAQ 봇 운영</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Claude -->
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-7 hover:border-amber-400/50 transition">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-feather-pointed"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Claude</h3>
+                                <span class="text-xs text-amber-300 font-medium">문서 구조화 · 매뉴얼 · 프로세스 설계</span>
+                            </div>
+                        </div>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-amber-400 mt-1 text-xs"></i>
+                            <span>B2B 거래처 입점 제안서, 브랜드 소개서 및 계약 검토 초안 작성</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-amber-400 mt-1 text-xs"></i>
+                            <span>Projects 기능 기반 부서별 표준 업무 매뉴얼(SOP) 체계화</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-amber-400 mt-1 text-xs"></i>
+                            <span>바이브코딩(Artifacts)을 활용한 사내 전용 업무 계산기·웹툴 제작</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Gemini -->
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-7 hover:border-sky-400/50 transition">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-sky-500/20 text-sky-300 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-gem"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Gemini</h3>
+                                <span class="text-xs text-sky-300 font-medium">구글 워크스페이스 · 데이터·리서치</span>
+                            </div>
+                        </div>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-sky-400 mt-1 text-xs"></i>
+                            <span>구글 시트 연동 매출·재고 데이터 요약 및 주간 리포팅 자동화</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-sky-400 mt-1 text-xs"></i>
+                            <span>구글 드라이브 내 방대한 기존 문서·자료 통합 검색 및 브리핑</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-sky-400 mt-1 text-xs"></i>
+                            <span>Deep Research 기반 국내외 뷰티 시장·경쟁사 심층 리포트 생성</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 인터랙티브 부서별 자동화 모듈 & ROI 시뮬레이터 -->
+            <div class="bg-pams-deep/90 border border-pams-gold/30 rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-6 mb-8">
+                    <div>
+                        <span class="text-xs font-bold text-pams-gold uppercase tracking-wider">Interactive Automation Blueprint</span>
+                        <h3 class="text-2xl font-bold text-white mt-1">부서별 업무 자동화 모듈 & 효율성 시뮬레이터</h3>
+                    </div>
+                    <!-- 모듈 선택 탭 -->
+                    <div class="flex flex-wrap gap-2" id="module-tabs">
+                        <button type="button" onclick="selectModule('sales')" data-mod="sales" class="mod-btn px-3.5 py-2 rounded-xl text-xs font-bold transition bg-pams-gold text-pams-navy">
+                            영업·B2B 제안서
+                        </button>
+                        <button type="button" onclick="selectModule('marketing')" data-mod="marketing" class="mod-btn px-3.5 py-2 rounded-xl text-xs font-bold transition bg-white/10 text-slate-300 hover:bg-white/15">
+                            마케팅·콘텐츠
+                        </button>
+                        <button type="button" onclick="selectModule('cs')" data-mod="cs" class="mod-btn px-3.5 py-2 rounded-xl text-xs font-bold transition bg-white/10 text-slate-300 hover:bg-white/15">
+                            CS·운영 매뉴얼
+                        </button>
+                        <button type="button" onclick="selectModule('data')" data-mod="data" class="mod-btn px-3.5 py-2 rounded-xl text-xs font-bold transition bg-white/10 text-slate-300 hover:bg-white/15">
+                            데이터·재고/매출 리포팅
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- 좌측 프로세스 흐름 (7 cols) -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="bg-pams-navy/70 rounded-2xl p-5 border border-white/10">
+                            <div class="text-xs text-pams-goldLight font-semibold mb-1" id="mod-subtitle">B2B 영업 및 거래처 제안 프로세스 혁신</div>
+                            <h4 class="text-lg font-bold text-white mb-3" id="mod-title">거래처 맞춤형 제안서 & 견적 자동화 파이프라인</h4>
+                            <p class="text-sm text-slate-300 leading-relaxed" id="mod-desc">
+                                거래처 유형(에스테틱 숍, 유통 밴더, 온라인 몰)과 핵심 니즈만 입력하면, ChatGPT가 타겟 소구점을 도출하고 Claude가 브랜드 톤앤매너에 맞춘 제안서 초안을 구조화하며, Gemini가 구글 시트 단가표와 연동해 견적 데이터를 정리합니다.
+                            </p>
+                        </div>
+
+                        <!-- 3단계 워크플로우 다이어그램 -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <span class="text-[11px] font-bold text-pams-gold">INPUT (데이터 입력)</span>
+                                <p id="mod-in" class="text-xs text-white font-semibold mt-1.5">거래처 정보·희망 품목 키워드 입력</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/5 border border-pams-gold/40">
+                                <span class="text-[11px] font-bold text-emerald-300">AI ENGINE (자동 처리)</span>
+                                <p id="mod-ai" class="text-xs text-white font-semibold mt-1.5">3대 AI 표준 프롬프트 파이프라인 가동</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <span class="text-[11px] font-bold text-sky-300">OUTPUT (최종 산출물)</span>
+                                <p id="mod-out" class="text-xs text-white font-semibold mt-1.5">맞춤 제안서·견적서·이메일 초안 완성</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 우측 ROI 절감 계산기 (5 cols) -->
+                    <div class="lg:col-span-5 bg-white text-slate-800 rounded-2xl p-6 shadow-xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-bold text-pams-navy text-base flex items-center gap-2">
+                                <i class="fa-solid fa-chart-line text-pams-gold"></i>
+                                예상 업무 시간 절감 시뮬레이션
+                            </h4>
+                            <span id="roi-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">
+                                75% 단축
+                            </span>
+                        </div>
+
+                        <div class="mb-5">
+                            <div class="flex justify-between text-xs font-semibold text-slate-600 mb-2">
+                                <span>해당 업무 주간 소요 시간</span>
+                                <span class="text-pams-navy font-bold text-sm"><span id="roi-hours">16</span>시간 / 주</span>
+                            </div>
+                            <input type="range" id="roi-slider" min="4" max="50" value="16" class="w-full" oninput="updateROI()">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-100">
+                            <div class="p-3.5 rounded-xl bg-pams-cream border border-slate-200/70">
+                                <div class="text-[11px] text-slate-500">월간 확보 업무 시간</div>
+                                <div class="text-xl font-extrabold text-pams-navy mt-0.5"><span id="roi-monthly">48.0</span>시간</div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-pams-cream border border-slate-200/70">
+                                <div class="text-[11px] text-slate-500">연간 누적 절감 시간</div>
+                                <div class="text-xl font-extrabold text-pams-gold mt-0.5"><span id="roi-yearly">576</span>시간</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 기업·단체 교육 커리큘럼 로드맵 -->
+    <section id="curriculum" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-4">
+            <div>
+                <span class="text-xs font-serif font-bold tracking-widest text-pams-gold uppercase">Corporate Training Roadmap</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-pams-navy mt-2">
+                    팜스비앤비 기업·단체 맞춤형 AI 교육 로드맵
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
+                    이론 위주의 일회성 특강이 아닌, 임직원 모두가 실무에 즉시 적용하고 <strong class="text-pams-navy">회사 고유의 AI 업무 시스템</strong>을 직접 완성하는 3단계 실습형 커리큘럼입니다.
+                </p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl px-4 py-3 text-xs text-slate-600 flex items-center gap-2.5 shadow-sm">
+                <i class="fa-solid fa-location-dot text-pams-gold text-base"></i>
+                <div>
+                    <div class="font-bold text-pams-navy">인천 부평구 본사/지정 장소 출강</div>
+                    <div>기업 일정·시간대에 맞춰 유연 협의 진행</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3단계 커리큘럼 카드 -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+            <!-- 1단계 -->
+            <div class="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-sm relative flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="px-3.5 py-1 rounded-full bg-pams-navy text-pams-gold text-xs font-bold">STEP 01</span>
+                        <span class="text-xs font-semibold text-slate-400">기초 역량 & 보안 표준화</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-pams-navy mb-3">AI 리터러시 및 실무 프롬프트 엔지니어링</h3>
+                    <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                        생성형 AI의 작동 원리를 이해하고, 뷰티·비즈니스 현업에서 원하는 결과물을 한 번에 얻어내는 구조화된 프롬프트 설계법을 체득합니다.
+                    </p>
+                    <ul class="space-y-2.5 text-sm text-slate-700 border-t border-slate-100 pt-4">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-pams-gold mt-1 text-xs"></i>
+                            <span>ChatGPT · Claude · Gemini 특성 비교 및 계정/보안 최적 세팅</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-pams-gold mt-1 text-xs"></i>
+                            <span>업무 지시 정확도를 높이는 4대 프롬프트 프레임워크 실습</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-pams-gold mt-1 text-xs"></i>
+                            <span>기업 내부 데이터·거래처 정보 보호를 위한 AI 보안 수칙</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-semibold text-pams-slate">
+                    핵심 산출물: 팜스비앤비 표준 프롬프트 가이드북
+                </div>
+            </div>
+
+            <!-- 2단계 -->
+            <div class="bg-white rounded-3xl p-7 sm:p-8 border-2 border-pams-gold shadow-md relative flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="px-3.5 py-1 rounded-full gold-gradient text-pams-navy text-xs font-extrabold">STEP 02</span>
+                        <span class="text-xs font-semibold text-pams-gold">핵심 실무 파이프라인</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-pams-navy mb-3">ChatGPT·Claude·Gemini 실무 파이프라인 구축</h3>
+                    <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                        3대 AI 도구를 유기적으로 연동하여 부서별 반복 업무(제안서, 상세페이지, CS 응대, 데이터 분석)를 반자동화하는 실전 워크플로우를 구축합니다.
+                    </p>
+                    <ul class="space-y-2.5 text-sm text-slate-700 border-t border-slate-100 pt-4">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-pams-gold mt-1 text-xs"></i>
+                            <span>Custom GPTs & Claude Projects 기반 부서 전용 AI 비서 제작</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-pams-gold mt-1 text-xs"></i>
+                            <span>구글 스프레드시트·드라이브와 Gemini 연동 보고서 자동화</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-pams-gold mt-1 text-xs"></i>
+                            <span>고객 리뷰·매출 데이터 대량 분석 및 인사이트 도출 실습</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-semibold text-pams-navy">
+                    핵심 산출물: 부서별 맞춤형 AI 비서(GPTs/Projects) 4종
+                </div>
+            </div>
+
+            <!-- 3단계 -->
+            <div class="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-sm relative flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="px-3.5 py-1 rounded-full bg-pams-navy text-pams-gold text-xs font-bold">STEP 03</span>
+                        <span class="text-xs font-semibold text-slate-400">전사 시스템 설계·이관</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-pams-navy mb-3">팜스비앤비 맞춤형 사내 업무 자동화 시스템 설계</h3>
+                    <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                        코딩을 모르는 실무진도 AI(바이브코딩)를 활용해 사내 전용 웹 툴과 자동화 대시보드를 직접 설계하고 전사 표준 시스템으로 정착시킵니다.
+                    </p>
+                    <ul class="space-y-2.5 text-sm text-slate-700 border-t border-slate-100 pt-4">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-pams-gold mt-1 text-xs"></i>
+                            <span>바이브코딩을 활용한 사내 견적·기획·리포팅 웹 애플리케이션 제작</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-pams-gold mt-1 text-xs"></i>
+                            <span>전사 지식베이스(사내 규정·업무 매뉴얼) AI 검색 시스템 구축</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-pams-gold mt-1 text-xs"></i>
+                            <span>교육 종료 후 실무 안착을 위한 사후 피드백 및 시스템 고도화</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-semibold text-pams-slate">
+                    핵심 산출물: 팜스비앤비 전용 사내 AI 업무 포털/대시보드
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 제안사 소개 (좋은기분 Feelsogood^^) & 상담 문의 섹션 -->
+    <section id="partner" class="py-16 sm:py-24 bg-pams-sand border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- 좌측: 제안사 & 주강사 프로필 (6 cols) -->
+                <div class="lg:col-span-6 bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-5">
+                        <div>
+                            <span class="text-xs font-serif font-bold text-pams-gold uppercase tracking-widest">AI Transformation Partner</span>
+                            <h2 class="text-2xl font-extrabold text-pams-navy mt-1">좋은기분 (Feelsogood^^)</h2>
+                        </div>
+                        <div class="w-14 h-14 rounded-2xl bg-pams-navy text-pams-gold flex items-center justify-center text-2xl font-serif font-bold shadow-md">
+                            FG
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4 bg-pams-cream p-5 rounded-2xl border border-slate-200/70">
+                        <div class="w-16 h-16 rounded-2xl gold-gradient text-pams-navy flex items-center justify-center text-2xl font-extrabold shrink-0 shadow-sm">
+                            임
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-lg font-bold text-pams-navy">대표 / 주강사 임채훈</h3>
+                                <span class="text-xs px-2.5 py-0.5 rounded-full bg-pams-navy text-pams-gold font-semibold">필명 phil_goose</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 font-medium">
+                                경영컨설턴트 · AI/AX 전략 및 보안 아키텍처 전문가
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+                        <p>
+                            단순한 AI 기능 설명을 넘어, 기업의 경영 전략과 보안 아키텍처 관점에서 <strong class="text-pams-navy">실제로 작동하는 사내 AI 업무 시스템</strong>을 설계하고 임직원 역량을 내재화하는 기업 맞춤형 AX(AI Transformation) 컨설팅을 수행합니다.
+                        </p>
+                        <div class="pt-2 space-y-2">
+                            <div class="flex items-center gap-2.5 text-xs sm:text-sm">
+                                <i class="fa-solid fa-book-open text-pams-gold w-4"></i>
+                                <span><strong>주요 저서:</strong> 《바이브를 Vibe로》 · 《AI 시대의 리더십》 저자</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 text-xs sm:text-sm">
+                                <i class="fa-solid fa-shield-halved text-pams-gold w-4"></i>
+                                <span><strong>전문 분야:</strong> 기업 전사 AI 업무 자동화 설계, Multi-LLM 파이프라인, 기업 AI 보안</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 직통 연락처 카드 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-slate-100">
+                        <a href="tel:010-5796-6434" class="flex items-center gap-3 p-3.5 rounded-xl bg-pams-navy text-white hover:bg-pams-deep transition">
+                            <i class="fa-solid fa-phone text-pams-gold"></i>
+                            <div>
+                                <div class="text-[11px] text-slate-300">직통 상담 전화</div>
+                                <div class="text-sm font-bold">010-5796-6434</div>
+                            </div>
+                        </a>
+                        <a href="mailto:imchaehun7@gmail.com" class="flex items-center gap-3 p-3.5 rounded-xl bg-pams-cream border border-slate-200 text-pams-navy hover:border-pams-gold transition">
+                            <i class="fa-solid fa-envelope text-pams-gold"></i>
+                            <div>
+                                <div class="text-[11px] text-slate-500">제안·커리큘럼 문의</div>
+                                <div class="text-sm font-bold">imchaehun7@gmail.com</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 우측: 맞춤형 교육·시스템 설계 협의 폼 (6 cols) -->
+                <div class="lg:col-span-6 bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm">
+                    <span class="text-xs font-serif font-bold text-pams-gold uppercase tracking-widest">Consultation Request</span>
+                    <h3 class="text-2xl font-extrabold text-pams-navy mt-1 mb-2">
+                        팜스비앤비 맞춤형 교육 & 시스템 설계 협의
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mb-6">
+                        희망하시는 교육 인원, 일정, 중점 자동화 희망 영역을 남겨주시면 팜스비앤비에 최적화된 상세 커리큘럼 및 견적안을 안내해 드립니다.
+                    </p>
+
+                    <form id="consult-form" onsubmit="generateConsultSummary(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">담당자 성함 / 직책</label>
+                                <input type="text" id="mgr-name" required placeholder="예: 김담당 팀장" class="w-full px-4 py-2.5 rounded-xl bg-pams-cream border border-slate-300 text-sm text-pams-navy focus:outline-none focus:border-pams-gold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">교육 예상 인원</label>
+                                <select id="mgr-count" class="w-full px-4 py-2.5 rounded-xl bg-pams-cream border border-slate-300 text-sm text-pams-navy focus:outline-none focus:border-pams-gold">
+                                    <option value="5명 이하 (핵심 실무진 집중)">5명 이하 (핵심 실무진 집중)</option>
+                                    <option value="6~15명 (부서 연합 워크숍)" selected>6~15명 (부서 연합 워크숍)</option>
+                                    <option value="16~30명 (전사 임직원 교육)">16~30명 (전사 임직원 교육)</option>
+                                    <option value="별도 협의 희망">별도 협의 희망</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">희망 프로그램 형태</label>
+                                <select id="mgr-program" class="w-full px-4 py-2.5 rounded-xl bg-pams-cream border border-slate-300 text-sm text-pams-navy focus:outline-none focus:border-pams-gold">
+                                    <option value="원데이 집중 실무 워크숍">원데이 집중 실무 워크숍</option>
+                                    <option value="단계별 마스터 과정 (주 1회 × 3~4주)" selected>단계별 마스터 과정 (주 1회 × 3~4주)</option>
+                                    <option value="임직원 교육 + 사내 AI 시스템 구축 패키지">임직원 교육 + 사내 AI 시스템 구축 패키지</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">희망 일정 / 요일</label>
+                                <input type="text" id="mgr-schedule" value="상담 후 일정·요일 협의 희망" class="w-full px-4 py-2.5 rounded-xl bg-pams-cream border border-slate-300 text-sm text-pams-navy focus:outline-none focus:border-pams-gold">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">우선 적용 희망 업무 영역</label>
+                            <textarea id="mgr-notes" rows="3" class="w-full px-4 py-2.5 rounded-xl bg-pams-cream border border-slate-300 text-sm text-pams-navy focus:outline-none focus:border-pams-gold">ChatGPT·Claude·Gemini를 활용한 전사 업무 자동화 및 팜스비앤비 맞춤형 회사 시스템 설계</textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-pams-navy hover:bg-pams-deep text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-file-signature text-pams-gold"></i>
+                            <span>상담 요청서 생성 및 연락처 복사하기</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="bg-pams-navy text-slate-400 py-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-white">팜스비앤비 (PAMS BEAUTY & BUSINESS)</span>
+                <span>·</span>
+                <span>인천광역시 부평구</span>
+            </div>
+            <div>
+                AI System & Training Proposal by <strong class="text-pams-goldLight">좋은기분 Feelsogood^^</strong> (대표 임채훈 / phil_goose)
+            </div>
+        </div>
+    </footer>
+
+    <!-- 상담 요약 모달 -->
+    <div id="consult-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-pams-navy/80 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-lg font-bold text-pams-navy flex items-center gap-2">
+                    <i class="fa-solid fa-circle-check text-pams-gold"></i>
+                    팜스비앤비 맞춤형 상담 요청서
+                </h3>
+                <button type="button" onclick="closeConsultModal()" class="text-slate-400 hover:text-pams-navy p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-600">
+                아래 요약 내용을 복사하여 문자(<strong>010-5796-6434</strong>) 또는 이메일(<strong>imchaehun7@gmail.com</strong>)로 전달해 주시면 신속히 회신드리겠습니다.
+            </p>
+            <textarea id="consult-output" readonly rows="8" class="w-full p-3.5 rounded-2xl bg-pams-cream border border-slate-200 text-xs text-slate-800 font-mono leading-relaxed focus:outline-none"></textarea>
+            <div id="copy-success-msg" class="hidden text-xs font-bold text-emerald-600 text-center">
+                <i class="fa-solid fa-check mr-1"></i> 클립보드에 복사되었습니다!
+            </div>
+            <div class="flex gap-3 pt-1">
+                <button type="button" onclick="copyConsultOutput()" class="flex-1 py-3 px-4 rounded-xl gold-gradient text-pams-navy font-bold text-sm shadow-sm hover:opacity-95 transition flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-copy"></i> 내용 복사하기
+                </button>
+                <button type="button" onclick="closeConsultModal()" class="py-3 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                    닫기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript 인터랙션 로직 -->
+    <script>
+        // 부서별 AI 자동화 모듈 데이터
+        const moduleData = {
+            sales: {
+                subtitle: 'B2B 영업 및 거래처 제안 프로세스 혁신',
+                title: '거래처 맞춤형 제안서 & 견적 자동화 파이프라인',
+                desc: '거래처 유형(에스테틱 숍, 유통 밴더, 온라인 몰)과 핵심 니즈만 입력하면, ChatGPT가 타겟 소구점을 도출하고 Claude가 브랜드 톤앤매너에 맞춘 제안서 초안을 구조화하며, Gemini가 구글 시트 단가표와 연동해 견적 데이터를 정리합니다.',
+                inText: '거래처 정보·희망 품목 키워드 입력',
+                aiText: '3대 AI 표준 프롬프트 파이프라인 가동',
+                outText: '맞춤 제안서·견적서·이메일 초안 완성',
+                rate: 75
+            },
+            marketing: {
+                subtitle: '뷰티 브랜드 콘텐츠 & 상세페이지 자동화',
+                title: '신제품 상세페이지·SNS 캠페인 원스톱 생성 시스템',
+                desc: '제품 핵심 성분과 타겟 고객층을 입력하면 ChatGPT가 뷰티 트렌드 키워드를 분석하고, Claude가 고전환 상세페이지 스토리라인과 카피를 작성하며, Gemini가 마케팅 일정표 및 채널별 포스팅 초안을 자동 구성합니다.',
+                inText: '제품 성분·타겟·컨셉 키워드 입력',
+                aiText: '카피라이팅 & 브랜드 톤앤매너 자동 적용',
+                outText: '상세페이지 기획안·SNS 콘텐츠 패키지 완성',
+                rate: 72
+            },
+            cs: {
+                subtitle: '고객 응대 및 사내 업무 매뉴얼 표준화',
+                title: '사내 지식베이스 기반 CS 응대 & 운영 매뉴얼 봇',
+                desc: '자주 묻는 고객 문의(제품 사용법, 피부 타입별 추천, 배송/교환)와 사내 운영 규정을 Claude Projects 및 Custom GPTs에 학습시켜, 신입 직원도 베테랑 수준의 일관된 응대와 업무 처리를 수행할 수 있도록 설계합니다.',
+                inText: '고객 문의 내용 또는 사내 규정 자료 입력',
+                aiText: '학습된 팜스비앤비 전용 AI 비서 즉시 검색·응답',
+                outText: '맞춤형 CS 답변 및 표준 업무 가이드 출력',
+                rate: 80
+            },
+            data: {
+                subtitle: '데이터 기반 경영 의사결정 & 리포팅 자동화',
+                title: '매출·재고 데이터 분석 및 주간/월간 보고서 자동화',
+                desc: '채널별 매출 엑셀/구글 시트 데이터와 고객 리뷰를 업로드하면 Gemini와 ChatGPT가 핵심 지표(KPI)와 이상 징후를 자동 분석하고, Claude가 경영진 보고용 핵심 요약 리포트를 몇 분 만에 완성합니다.',
+                inText: '채널별 매출·재고 시트 및 리뷰 데이터 업로드',
+                aiText: 'KPI 자동 산출·트렌드 및 클레임 키워드 추출',
+                outText: '경영진 주간/월간 인사이트 리포트 자동 완성',
+                rate: 78
+            }
+        };
+
+        let activeMod = 'sales';
+
+        // 모듈 탭 전환
+        function selectModule(modKey) {
+            activeMod = modKey;
+            const data = moduleData[modKey];
+
+            document.querySelectorAll('.mod-btn').forEach(btn => {
+                if (btn.dataset.mod === modKey) {
+                    btn.className = 'mod-btn px-3.5 py-2 rounded-xl text-xs font-bold transition bg-pams-gold text-pams-navy';
+                } else {
+                    btn.className = 'mod-btn px-3.5 py-2 rounded-xl text-xs font-bold transition bg-white/10 text-slate-300 hover:bg-white/15';
+                }
+            });
+
+            document.getElementById('mod-subtitle').textContent = data.subtitle;
+            document.getElementById('mod-title').textContent = data.title;
+            document.getElementById('mod-desc').textContent = data.desc;
+            document.getElementById('mod-in').textContent = data.inText;
+            document.getElementById('mod-ai').textContent = data.aiText;
+            document.getElementById('mod-out').textContent = data.outText;
+
+            updateROI();
+        }
+
+        // ROI 슬라이더 계산
+        function updateROI() {
+            const hours = parseInt(document.getElementById('roi-slider').value, 10);
+            const rate = moduleData[activeMod].rate;
+
+            document.getElementById('roi-hours').textContent = hours;
+            document.getElementById('roi-badge').textContent = rate + '% 단축';
+
+            const savedWeekly = hours * (rate / 100);
+            const savedMonthly = (savedWeekly * 4).toFixed(1);
+            const savedYearly = Math.round(savedWeekly * 48);
+
+            document.getElementById('roi-monthly').textContent = savedMonthly;
+            document.getElementById('roi-yearly').textContent = savedYearly.toLocaleString();
+        }
+
+        // 회사 소개 문구 인라인 직접 편집 모드 토글
+        let isEditMode = false;
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const body = document.body;
+            const banner = document.getElementById('edit-banner');
+            const btnText = document.getElementById('edit-btn-text');
+            const editables = document.querySelectorAll('.editable-text');
+
+            if (isEditMode) {
+                body.classList.add('edit-mode');
+                banner.classList.remove('hidden');
+                btnText.textContent = '편집 완료';
+                editables.forEach(el => el.setAttribute('contenteditable', 'true'));
+            } else {
+                body.classList.remove('edit-mode');
+                banner.classList.add('hidden');
+                btnText.textContent = '소개문구 직접편집';
+                editables.forEach(el => el.setAttribute('contenteditable', 'false'));
+            }
+        }
+
+        // 상담 요청서 생성 모달
+        function generateConsultSummary(e) {
+            e.preventDefault();
+            const name = document.getElementById('mgr-name').value.trim();
+            const count = document.getElementById('mgr-count').value;
+            const program = document.getElementById('mgr-program').value;
+            const schedule = document.getElementById('mgr-schedule').value.trim();
+            const notes = document.getElementById('mgr-notes').value.trim();
+
+            const text = `[팜스비앤비(PAMS B&B) AI 기업교육 및 시스템 설계 협의 요청]
+- 기업명: 팜스비앤비 (인천광역시 부평구)
+- 담당자: ${name}
+- 예상 인원: ${count}
+- 희망 과정: ${program}
+- 희망 일정: ${schedule}
+- 요청 사항: ${notes}
+
+* 수신: 좋은기분(Feelsogood^^) 대표 임채훈 (010-5796-6434 / imchaehun7@gmail.com)`;
+
+            document.getElementById('consult-output').value = text;
+            document.getElementById('copy-success-msg').classList.add('hidden');
+            const modal = document.getElementById('consult-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConsultModal() {
+            const modal = document.getElementById('consult-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyConsultOutput() {
+            const textarea = document.getElementById('consult-output');
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                document.getElementById('copy-success-msg').classList.remove('hidden');
+            } catch (err) {
+                console.error('클립보드 복사 오류:', err);
+            }
+        }
+
+        window.onload = function() {
+            updateROI();
+        };
+    </script>
+</body>
+</html>
+```
